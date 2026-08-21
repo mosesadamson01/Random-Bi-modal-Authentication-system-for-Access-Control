@@ -105,7 +105,7 @@ This project implements a **secure, multi-modal biometric authentication system*
 Based on comprehensive evaluation on a dataset of 200+ users with 30,000+ images:
 
 |         Model / Team         |Accuracy|  AUC   |  EER  |  FAR  |  FRR  |
-|------------------------------|--------|--==----|-------|-------|-------|
+|------------------------------|--------|--------|-------|-------|-------|
 | PyTorch Face + Fingerprint   |100.00% | 1.0000 | 0.00% | 0.00% | 0.00% |
 | PyTorch Face + Palm Print    | 99.38% | 0.9994 | 0.62% | 0.62% | 0.62% |
 | PyTorch Face + Palm Vein     | 99.38% | 0.9992 | 0.62% | 0.62% | 0.62% |
