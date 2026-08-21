@@ -64,42 +64,6 @@ This project implements a **secure, multi-modal biometric authentication system*
 - **System Logs**: Complete audit trail of all system actions
 - **Intruder Gallery**: View and manage intruder capture logs
 
-## System Architecture
-
-┌─────────────────────────────────────────────────────────────────┐
-│                    Tkinter GUI Application                      │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐          │
-│  │  Face   │  │  Palm   │  │  Palm   │  │ Finger- │          │
-│  │  Model  │  │  Print  │  │  Vein   │  │  print  │          │
-│  │         │  │  Model  │  │  Model  │  │  Sensor │          │
-│  │ PyTorch │  │ PyTorch │  │ PyTorch │  │ Adafruit│          │
-│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘          │
-│       │            │            │            │                │
-│       └────────────┴────────────┴────────────┘                │
-│                            │                                   │
-│                    ┌───────▼───────┐                          │
-│                    │  Fusion      │                          │
-│                    │  Engine      │                          │
-│                    │ (Weighted    │                          │
-│                    │  Sum)        │                          │
-│                    └───────┬───────┘                          │
-│                            │                                   │
-│                    ┌───────▼───────┐                          │
-│                    │  Decision    │                          │
-│                    │  Threshold   │                          │
-│                    │  (EER-based) │                          │
-│                    └───────────────┘                          │
-│                                                                 │
-├─────────────────────────────────────────────────────────────────┤
-│                    Database & Storage Layer                     │
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐          │
-│  │ SQLite  │  │ Images  │  │ Models  │  │ Logs    │          │
-│  │ Users   │  │ Dataset │  │ Check-  │  │ Events  │          │
-│  │ Classes │  │ Storage │  │ points  │  │ Intruder│          │
-│  └─────────┘  └─────────┘  └─────────┘  └─────────┘          │
-└─────────────────────────────────────────────────────────────────┘
 ## Performance Highlights
 
 Based on comprehensive evaluation on a dataset of 200+ users with 30,000+ images:
