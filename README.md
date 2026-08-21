@@ -206,13 +206,19 @@ fused_score = wA * scoreA + wB * scoreB
 - Face + Palm Vein: `w=0.04, 0.96` (Palm Vein dominates)
 - Face + Palm Print: `w=0.03, 0.97` (Palm Print dominates)
 
+**Summary:** Which File Does What?
+|If You Want To...	                           |       Run/Open This File                                   |
+|----------------------------------------------|------------------------------------------------------------|
+|Use the full authentication system            |	App.py                                                  |
+|Collect training data                         |	data_collection.py                                      |
+|Test just Palm Vein                           |	test_palmvein.py                                        |
+|Evaluate single modality accuracy             |	Palmprint_test.py, palmvein_test.py, Tenor_Face_test.py |
+|Find optimal fusion weights (Face+Fingerprint)|	evauate_team.py                                         |
+|Generate all evaluation plots and CSVs        |each_model.py                                               |
 
-### Development Guidelines
+This is your complete blueprint.
 
-- **Code Style:** PEP 8
-- **Testing:** Add unit tests for new features
-- **Documentation:** Update README and docstrings
-- **Models:** Save checkpoints in `.pth` or `.pt` format
+
 
 **Note:** Datasets used are not published to keep save the privacy of the volunteers.
 
